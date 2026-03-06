@@ -1,0 +1,25 @@
+h1 {
+    text-align: center;
+}
+
+#game-board {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 5px;
+    margin: 100px auto;
+    border: 2px solid black;
+    width: fit-content;
+}
+
+.cell {
+    padding: 20px;
+    margin: 5px;
+    background-color: #eee;
+    text-align: center;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.yellow {
+  background-color: yellow;
+}
