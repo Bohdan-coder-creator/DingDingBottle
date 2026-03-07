@@ -27,12 +27,43 @@ function createBoard() {
 }
 
 function doSomething(randomNumber, cell) {
-    if (randomNumber % 2 == 0 && randomNumber % 3 != 0)
+    if (cell.classList.contains("clicked"))
     {
-        divisibleBy2(cell);
+        return;
     }
+    
+    if (randomNumber % 2 == 0 && randomNumber % 3 == 0)
+    {
+        divisibleBy2AndBy3(cell);
+    }
+    else if (randomNumber % 2 == 0 && randomNumber % 3 != 0)
+    {
+        divisibleBy2NotBy3(cell);
+    }
+    else if (randomNumber % 2 != 0 && randomNumber % 3 == 0)
+    {
+        divisibleBy3NotBy2(cell);
+    }
+    else
+    {
+        allTheRest(cell);
+    }
+
+    cell.classList.add("clicked");
 }
 
-function divisibleBy2(cell) {
-    cell.classList.add("yellow");
+function divisibleBy2NotBy3(cell) {
+    cell.classList.add("ding");
+}
+
+function divisibleBy2AndBy3(cell) {
+    cell.classList.add("dingdingbottle");
+}
+
+function divisibleBy3NotBy2(cell) {
+    cell.classList.add("bottle");
+}
+
+function allTheRest(cell){
+    cell.classList.add("nummer");
 }
