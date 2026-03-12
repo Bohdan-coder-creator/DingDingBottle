@@ -4,12 +4,21 @@ h1 {
 
 h2 {
     text-align: center;
+    height: 30px;
+}
+
+#startAgain {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+    height: 40px;
 }
 
 #game-board {
     display: grid;
     grid-template-columns: repeat(10, 1fr);
-    margin: 100px auto;
+    margin: 50px auto;
     border: 2px solid black;
     width: fit-content;
 }
@@ -42,4 +51,10 @@ h2 {
 .nummer {
   background-color: lightcoral;
   border: 2px solid red;
+}
+
+.newGame {
+  border: 2px solid black;
+  width: 100px;
+  height: 50px;
 }

@@ -5,13 +5,16 @@ window.addEventListener("load", initialize);
 const TOTAL_CELLS = 30;
 let gameBoard;
 let wonMessage;
+let startAgain;
 let totalDingDingBottle = 0;
 let foundDingDingBottle = 0;
 let gameOver = false;
+let newGame;
 
 function initialize() {
     gameBoard = document.querySelector("#game-board");
     wonMessage = document.querySelector("#won-field");
+    startAgain = document.querySelector("#startAgain");
     createBoard();
 }
 
@@ -19,6 +22,7 @@ function createBoard() {
     totalDingDingBottle = 0;
     foundDingDingBottle = 0;
     gameOver = false;
+    startAgain.textContent = "";
 
     for (let i = 0; i < TOTAL_CELLS; i++)
     {
@@ -74,6 +78,12 @@ function divisibleBy2AndBy3(cell) {
     {
         wonMessage.textContent = "You won the game!";
         gameOver = true;
+
+        newGame = document.createElement("button");
+        newGame.classList.add("newGame");
+        
+        newGame.textContent = "Start again";
+        startAgain.appendChild(newGame);
     }
 }
 
