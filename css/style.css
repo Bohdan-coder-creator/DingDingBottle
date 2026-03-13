@@ -7,6 +7,14 @@ h2 {
     height: 30px;
 }
 
+#aantal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+    height: 40px;
+}
+
 #startAgain {
     display: flex;
     justify-content: center;
