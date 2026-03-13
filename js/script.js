@@ -43,9 +43,8 @@ function createBoard() {
         cell.addEventListener('click', () => doSomething(randomNumber, cell));
     }
 
-    if (totalDingDingBottle === 0) createBoard();
+    if (totalDingDingBottle === 0) return createBoard();
 
-    aantalDindDindBottles.classList.add("aantal");
     aantalDindDindBottles.textContent = `Aantal DingDingBottle: ${totalDingDingBottle}`;
 }
 
@@ -84,16 +83,7 @@ function divisibleBy2AndBy3(cell) {
 
     if (foundDingDingBottle === totalDingDingBottle) 
     {
-        wonMessage.textContent = "Proficiat! Je hebt alle DingDingBottle-getallen gevonden!";
-        gameOver = true;
-
-        newGame = document.createElement("button");
-        newGame.classList.add("newGame");
-        
-        newGame.textContent = "Nieuw spel";
-        startAgain.appendChild(newGame);
-        
-        newGame.addEventListener('click', playAgain);
+        stuffAfterWin();
     }
 }
 
@@ -103,6 +93,19 @@ function divisibleBy3NotBy2(cell) {
 
 function allTheRest(cell){
     cell.classList.add("nummer");
+}
+
+function stuffAfterWin() {
+    wonMessage.textContent = "Proficiat! Je hebt alle DingDingBottle-getallen gevonden!";
+    gameOver = true;
+
+    newGame = document.createElement("button");
+    newGame.classList.add("newGame");
+    
+    newGame.textContent = "Nieuw spel";
+    startAgain.appendChild(newGame);
+    
+    newGame.addEventListener('click', playAgain);
 }
 
 function playAgain() {
