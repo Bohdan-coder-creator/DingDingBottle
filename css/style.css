@@ -31,6 +31,15 @@ h2 {
     width: fit-content;
 }
 
+#progress {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px 0;
+    height: 30px;
+    font-weight: bold;
+}
+
 .cell {
     padding: 20px;
     margin: 5px;

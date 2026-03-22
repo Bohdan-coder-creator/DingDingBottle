@@ -10,6 +10,7 @@ let totalDingDingBottle = 0;
 let foundDingDingBottle = 0;
 let gameOver = false;
 let newGame;
+let progressMessage;
 let aantalDingDingBottles;
 
 function initialize() {
@@ -17,6 +18,7 @@ function initialize() {
     wonMessage = document.querySelector("#won-field");
     startAgain = document.querySelector("#startAgain");
     aantalDingDingBottles = document.querySelector("#aantal");
+    progressMessage = document.querySelector("#progress");
     createBoard();
 }
 
@@ -47,6 +49,8 @@ function createBoard() {
     if (totalDingDingBottle === 0) return createBoard();
 
     aantalDingDingBottles.textContent = `Aantal DingDingBottle: ${totalDingDingBottle}`;
+
+    progressMessage.textContent = `Gevonden: ${foundDingDingBottle} / ${totalDingDingBottle}`;
 }
 
 function doSomething(randomNumber, cell) {
@@ -81,6 +85,7 @@ function divisibleBy2NotBy3(cell) {
 function divisibleBy2AndBy3(cell) {
     cell.classList.add("dingdingbottle");
     foundDingDingBottle++;
+    progressMessage.textContent = `Gevonden: ${foundDingDingBottle} / ${totalDingDingBottle}`;
 
     if (foundDingDingBottle === totalDingDingBottle) 
     {
