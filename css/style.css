@@ -48,6 +48,7 @@ h2 {
     font-weight: bold;
     cursor: pointer;
     border: 2px solid transparent;
+    transition: 0.2s;
 }
 
 .ding {
@@ -74,4 +75,18 @@ h2 {
   border: 2px solid black;
   width: 100px;
   height: 50px;
+  transition: 0.2s;
+  border-radius: 8px;
+  font-weight: bold;
+  background-color: white;
+}
+
+.cell:hover {
+    transform: scale(1.05);
+}
+
+.newGame:hover {
+    transform: scale(1.1);
+    background-color: #ddd;
+    cursor: pointer;
 }
